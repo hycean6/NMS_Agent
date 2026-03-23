@@ -1,0 +1,60 @@
+tasks:
+  - name: alarms_advanced_export
+    variables:
+      start_time: "${start_time}"
+      end_time: "${end_time}"
+      ne_type: "${ne_type}"
+    flow:
+      # Step 1: 打开高级筛选
+      - ai:
+          locate: "Advanced Filter button or '高级筛选'"
+          action: tap
+      - sleep: 1000
+
+      # Step 2: 设置开始时间
+      - ai:
+          locate: "Start Time input or '开始时间'"
+          action: tap
+      - aiInput:
+          locate: "Start Time input field"
+          value: "${start_time}"
+
+      # Step 3: 设置结束时间
+      - ai:
+          locate: "End Time input or '结束时间'"
+          action: tap
+      - aiInput:
+          locate: "End Time input field"
+          value: "${end_time}"
+
+      # Step 4: 设置网元类型
+      - ai:
+          locate: "NE Type dropdown or '网元类型'"
+          action: tap
+      - ai:
+          locate: "${ne_type}"
+          action: tap
+
+      # Step 5: 点击查询
+      - ai:
+          locate: "Query button or '查询'"
+          action: tap
+      - sleep: 3000
+
+      # Step 6: VLM 验证 — 检查是否空数据
+      - aiAssert:
+          assertion: "The table should contain data rows, NOT an empty state graphic or '暂无数据' message"
+          onFailure: "abort"
+          errorMessage: "Query returned empty results — aborting export"
+
+      # Step 7: 点击导出
+      - ai:
+          locate: "Export button or '导出'"
+          action: tap
+      - sleep: 2000
+
+      # Step 8: 确认导出（如有确认弹窗）
+      - ai:
+          locate: "Confirm or OK button in export dialog"
+          action: tap
+          optional: true

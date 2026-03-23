@@ -1,0 +1,49 @@
+tasks:
+  - name: kpi_batch_export
+    variables:
+      offset: "${offset}"
+      limit: "${limit}"
+    flow:
+      # Step 1: 导航到 KPI 数据页
+      - ai:
+          locate: "KPI Data or 'KPI数据' in navigation menu"
+          action: tap
+      - sleep: 2000
+
+      # Step 2: 读取总记录数（触发 Task Splitter）
+      - ai:
+          locate: "Pagination info showing total records at bottom-right"
+          action: read
+          outputVariable: "pagination_text"
+
+      # Step 3: 设置分页参数（如果 UI 支持跳页）
+      - ai:
+          locate: "Page number input or '跳至' input"
+          action: tap
+      - aiInput:
+          locate: "Page number input field"
+          value: "${offset}"
+
+      # Step 4: 点击导出
+      - ai:
+          locate: "Export button or '导出'"
+          action: tap
+      - sleep: 2000
+
+      # Step 5: 处理"导出限制"弹窗
+      # 当弹窗出现时, Core Engine 捕获此错误,
+      # 触发 M = ceil(Total / K) 分割逻辑
+      - aiAssert:
+          assertion: "No 'Export Limit Exceeded' or '导出数量超限' popup is visible"
+          onFailure: "signal_split"
+          errorMessage: "EXPORT_LIMIT_EXCEEDED"
+          metadata:
+            splitTrigger: true
+            totalVariable: "pagination_text"
+
+      # Step 6: 等待下载完成（File Watcher 会在后台验证）
+      - sleep: 5000
+
+      # Step 7: 确认导出成功
+      - aiAssert:
+          assertion: "Export progress is complete or 'Download complete' notification is visible"

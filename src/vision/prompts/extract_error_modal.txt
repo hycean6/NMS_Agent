@@ -1,0 +1,14 @@
+You are analyzing a screenshot of an error modal dialog from a network management system.
+
+Extract the following information and respond ONLY with valid JSON (no markdown, no explanation):
+{{
+  "has_error": true/false,
+  "error_text": "exact error message text",
+  "buttons": ["OK", "Cancel", ...],
+  "severity": "error" | "warning" | "info"
+}}
+
+Rules:
+- If no error modal is visible, set has_error to false and leave other fields empty
+- Copy the error text EXACTLY as shown, preserving Chinese characters
+- List ALL visible buttons in order from left to right

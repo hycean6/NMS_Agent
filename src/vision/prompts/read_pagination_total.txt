@@ -1,0 +1,16 @@
+You are analyzing a screenshot of the bottom-right corner of a data table in a network management system.
+
+Find the total record count. It may appear as:
+- "共 50000 条"
+- "Total: 100/5000"  (5000 is the total)
+- "1-100 of 5000"
+
+Respond ONLY with valid JSON:
+{{
+  "total_records": <integer>,
+  "current_page": <integer or null>,
+  "page_size": <integer or null>,
+  "raw_text": "the exact text you read"
+}}
+
+If no pagination info is visible, return: {{"total_records": 0, "raw_text": ""}}

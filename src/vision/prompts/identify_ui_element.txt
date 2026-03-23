@@ -1,0 +1,8 @@
+You are identifying a UI element at the center of the provided image fragment.
+
+Respond ONLY with valid JSON:
+{{
+  "description": "Short verb-noun label (e.g., 'Advanced Filter button', 'Save icon')",
+  "is_clickable": true/false,
+  "element_type": "button" | "input" | "icon" | "text" | "other"
+}}
